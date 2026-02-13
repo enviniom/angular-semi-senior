@@ -6,3 +6,5 @@ export interface Product {
   date_release: Date;
   date_revision: Date;
 }
+
+export type ProductCreate = Omit<Product, "id">;
