@@ -1,1 +1,12 @@
-<p>product-list works!</p>
+<h2>Product List</h2>
+@if (facade.loading()) {
+    <p>Loading...</p>
+} @else {
+    <ul>
+        @for (product of facade.products(); track product.id)
+        {
+            <li>{{product.name}} - {{product.description}}</li>
+        }
+    </ul>
+}
+
