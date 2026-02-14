@@ -1,27 +1,61 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
   <div>
+    <label for="id">Id</label>
+    <input id="id" formControlName="id" />
+    @if (facade.idError() !== null) {
+       <p style="color: red">
+         {{ facade.idError() }}
+       </p>
+    }
+  </div>
+  <div>
     <label for="name">Name</label>
     <input id="name" formControlName="name" />
+    @if (facade.nameError() !== null) {
+       <p style="color: red">
+         {{ facade.nameError() }}
+       </p>
+    }
   </div>
 
   <div>
   <label for="description">Description</label>
   <input id="description" formControlName="description" />
+  @if (facade.descriptionError() !== null) {
+       <p style="color: red">
+         {{ facade.descriptionError() }}
+       </p>
+    }
   </div>
 
   <div>
   <label for="logo">Logo</label>
   <input id="logo" formControlName="logo" />
+  @if (facade.logoError() !== null) {
+       <p style="color: red">
+         {{ facade.logoError() }}
+       </p>
+    }
   </div>
 
   <div>
   <label for="date_release">Date Release</label>
   <input id="date_release" formControlName="date_release" type="date" />
+  @if (facade.dateReleaseError() !== null) {
+       <p style="color: red">
+         {{ facade.dateReleaseError() }}
+       </p>
+    }
   </div>
 
   <div>
   <label for="date_revision">Date Revision</label>
   <input id="date_revision" formControlName="date_revision" type="date" />
+  @if (facade.dateRevisionError() !== null) {
+       <p style="color: red">
+         {{ facade.dateRevisionError() }}
+       </p>
+    }
   </div>
 
   <button type="submit">Submit</button>

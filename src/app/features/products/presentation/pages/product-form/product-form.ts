@@ -31,7 +31,6 @@ export class ProductForm {
       this.form.markAllAsTouched();
       return;
     }
-
     const product = this.form.value as Product;
     console.log('Submitting product:', product);
     this.facade.addProduct(product);
