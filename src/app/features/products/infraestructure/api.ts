@@ -3,13 +3,13 @@ import { ProductRepository } from '../domain/repository';
 import { Product } from '../domain/model';
 import { HttpClient } from '@angular/common/http';
 import {  firstValueFrom } from 'rxjs'
-import { baseUrl, productsUrl } from '../../../../environments/environment';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Api extends ProductRepository {
-  private url = baseUrl + productsUrl;
+  private url = environment.baseUrl + environment.productsUrl;
 
   constructor(private http: HttpClient) {
     super();
