@@ -7,4 +7,4 @@ export interface Product {
   date_revision: Date;
 }
 
-export type ProductCreate = Omit<Product, "id">;
+export type ProductUpdate = Omit<Product, "id">;

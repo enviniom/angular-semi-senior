@@ -17,7 +17,7 @@ export class Facade {
   readonly loading = computed(() => this._loading());
   readonly error = computed(() => this._error());
 
-  readonly totalProducts = computed(() => this._products.length);
+  readonly totalProducts = computed(() => this._products().length);
 
   async loadProducts(): Promise<void> {
     this._loading.set(true);
@@ -27,6 +27,20 @@ export class Facade {
       this._products.set(products);
     } catch (error) {
       this._error.set('error loading products');
+    } finally {
+      this._loading.set(false);
+    }
+  }
+
+  async addProduct(product: Product): Promise<void> {
+    this._loading.set(true);
+    this._error.set(null);
+    try {
+      const newProduct = await this.repository.create(product);
+      await this.loadProducts();
+    } catch (error) {
+      console.error('Error adding product:', error);
+      this._error.set('error adding product');
     } finally {
       this._loading.set(false);
     }
