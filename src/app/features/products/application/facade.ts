@@ -1,6 +1,7 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { Product } from '../domain/model';
 import { ProductRepository } from '../domain/repository';
+import { FormError, HttpError } from '../../../core/constants/htttpError.model';
 
 @Injectable({
   providedIn: 'root',
@@ -11,22 +12,33 @@ export class Facade {
 
   private _products = signal<Product[]>([]);
   private _loading = signal<boolean>(false);
-  private _error = signal<string | null>(null);
+  private _error = signal<HttpError | null>(null);
+  private _errorMessage = signal<string>('');
 
   readonly products = computed(() => this._products());
   readonly loading = computed(() => this._loading());
-  readonly error = computed(() => this._error());
-
+  readonly error = computed(() => this._errorMessage());
+  readonly idError = computed(() => this.getAllFieldErrors('id') || null);
+  readonly nameError = computed(() => this.getAllFieldErrors('name') || null);
+  readonly descriptionError = computed(() => this.getAllFieldErrors('description') || null);
+  readonly logoError = computed(() => this.getAllFieldErrors('logo') || null);
+  readonly dateReleaseError = computed(() => this.getAllFieldErrors('date_release') || null);
+  readonly dateRevisionError = computed(() => this.getAllFieldErrors('date_revision') || null);
   readonly totalProducts = computed(() => this._products().length);
+
 
   async loadProducts(): Promise<void> {
     this._loading.set(true);
     this._error.set(null);
+    this._errorMessage.set('');
     try {
       const products = await this.repository.getAll();
       this._products.set(products);
     } catch (error) {
-      this._error.set('error loading products');
+      const err = error as HttpError;
+      console.error('Error loading products:', error);
+      this._error.set(err || null);
+      this._errorMessage.set(err?.message || 'error loading products');
     } finally {
       this._loading.set(false);
     }
@@ -39,11 +51,20 @@ export class Facade {
       const newProduct = await this.repository.create(product);
       await this.loadProducts();
     } catch (error) {
+      const err = error as HttpError;
       console.error('Error adding product:', error);
-      this._error.set('error adding product');
+      this._error.set(err || null);
+      this._errorMessage.set(err?.error?.message || 'error adding product');
     } finally {
       this._loading.set(false);
     }
+  }
+
+  private getAllFieldErrors(field: string): string[] {
+    const constrains = this._error()?.error?.errors?.filter(e => e.property === field);
+    const h = constrains?.map(e => Object.values(e.constraints || {}));
+    const i = h?.map(values => values.join(', ')) || [];
+    return i;
   }
 
 }
