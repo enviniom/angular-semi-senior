@@ -1,11 +1,14 @@
 :root {
-  --color-primary: #003366;
   --color-accent: #ffcc00;
   --color-danger: #d32f2f;
   --color-border: #e0e0e0;
-  --layout-color: #f5f6fa;
-
-  --radius: 6px;
+  --color-info: #f5f6fada;
+  --layout-color: #f5f6fada;
+  
+  --text-color-primary: #003366;
+  
+  --radius-1: 3px;
+  --radius-2: 8px;
 
   --spacing-sm: 8px;
   --spacing-md: 16px;

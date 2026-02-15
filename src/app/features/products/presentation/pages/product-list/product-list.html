@@ -1,6 +1,11 @@
-<h2>Product List</h2>
+<div class="bar__title">
+    <input class="search__input" type="text" placeholder="Search...">
+    <a class="btn btn__primary" routerLink="/products/add">Agregar</a>
+</div>
 @if (facade.loading()) {
     <p>Loading...</p>
+} @else if (facade.totalProducts() == 0) {
+    <p>No products available.</p>
 } @else {
     <ul>
         @for (product of facade.products(); track product.id)

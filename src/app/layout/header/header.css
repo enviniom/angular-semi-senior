@@ -1,7 +1,7 @@
 .header {
-  background-color: var(--color-primary);
+  background-color: white;
   padding: 1rem 2rem;
-  color: white;
+  color: var(--text-color-primary);
 }
 
 .header__container {
@@ -12,6 +12,8 @@
 .header__logo {
   font-size: 1.5rem;
   font-weight: bold;
-  color: white;
+  color: var(--text-color-primary);
   text-decoration: none;
+  display: flex;
+  min-width: 125px;
 }
