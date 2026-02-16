@@ -99,4 +99,13 @@ export class ProductForm {
     const control = this.form.get(fieldName);
     return !!(control && control.invalid && control.touched);
   }
+
+  resetForm(): void {
+    this.form.reset();
+    const currentDate = dateToDDMMYYYY();
+    this.form.patchValue({
+      date_release: currentDate,
+    });
+    this.updateRevisionDate();
+  }
 }
