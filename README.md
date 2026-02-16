@@ -57,3 +57,60 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+src/app/
+│
+├── core/
+│   ├── interceptors/
+│   ├── guards/
+│   ├── services/
+│   │   └── notification.service.ts
+│   └── constants/
+│       └── api.constants.ts
+│
+├── shared/
+│   ├── components/
+│   │   ├── modal/
+│   │   ├── skeleton/
+│   │   └── dropdown/
+│   ├── directives/
+│   └── pipes/
+│
+├── layout/
+│   ├── header/
+│   └── main-layout/
+│
+├── features/
+│   └── products/
+│       │
+│       ├── domain/
+│       │   ├── product.model.ts
+│       │   └── product.repository.ts
+│       │
+│       ├── infrastructure/
+│       │   ├── product.api.service.ts
+│       │   └── product.mapper.ts
+│       │
+│       ├── application/
+│       │   └── product.facade.ts
+│       │
+│       ├── presentation/
+│       │   ├── pages/
+│       │   │   ├── product-list/
+│       │   │   └── product-form/
+│       │   │
+│       │   ├── components/
+│       │   │   ├── product-table/
+│       │   │   ├── product-row/
+│       │   │   └── delete-modal/
+│       │   │
+│       │   └── validators/
+│       │       ├── product-id.validator.ts
+│       │       ├── release-date.validator.ts
+│       │       └── revision-date.validator.ts
+│       │
+│       └── products.routes.ts
+│
+├── app.routes.ts
+└── app.config.ts
+
