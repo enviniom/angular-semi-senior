@@ -1,1 +1,7 @@
-<p>modal works!</p>
+@if (isOpen()) {
+  <div class="modal-backdrop" (click)="onBackdropClick($event)">
+    <div class="modal-content">
+      <ng-content></ng-content>
+    </div>
+  </div>
+}

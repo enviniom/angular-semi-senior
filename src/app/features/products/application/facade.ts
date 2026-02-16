@@ -67,6 +67,22 @@ export class Facade {
     }
   }
 
+  async deleteProduct(id: string): Promise<void> {
+    this._loading.set(true);
+    this._error.set(null);
+    try {
+      await this.repository.delete(id);
+      await this.loadProducts();
+    } catch (error) {
+      const err = error as HttpError;
+      console.error('Error deleting product:', error);
+      this._error.set(err || null);
+      this._errorMessage.set('No pudo eliminar el producto. Por favor, intenta de nuevo.');
+    } finally {
+      this._loading.set(false);
+    }
+  }
+
   filterProducts(term: string): void {
     this._searchTerm.set(term);
   }

@@ -1,0 +1,37 @@
+.delete-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.delete-modal__title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-color-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.delete-modal__actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.btn__cancel {
+  background-color: #e8ecf0;
+  color: #1a2b4a;
+}
+
+.btn__cancel:hover {
+  background-color: #d4dae1;
+}
+
+.btn__confirm {
+  background-color: var(--color-accent);
+  color: var(--text-color-primary);
+}
+
+.btn__confirm:hover {
+  opacity: 0.9;
+}

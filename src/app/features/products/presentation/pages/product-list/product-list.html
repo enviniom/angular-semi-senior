@@ -34,3 +34,10 @@
     </div>
 }
 
+<app-delete-modal
+    [isOpen]="showDeleteModal()"
+    [product]="productToDelete()"
+    (onCancel)="closeDeleteModal()"
+    (onConfirm)="confirmDelete()"
+/>
+

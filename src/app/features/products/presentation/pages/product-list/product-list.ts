@@ -8,10 +8,11 @@ import { PRODUCTS_PROVIDERS } from '../../../providers';
 import { RouterLink } from "@angular/router";
 import { ProductTable } from '../../components/product-table/product-table';
 import { Product } from '../../../domain/model';
+import { DeleteModal } from '../../components/delete-modal/delete-modal';
 
 @Component({
   selector: 'app-product-list',
-  imports: [CommonModule, RouterLink, ProductTable, ReactiveFormsModule],
+  imports: [CommonModule, RouterLink, ProductTable, ReactiveFormsModule, DeleteModal],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
   providers: [PRODUCTS_PROVIDERS],
@@ -19,6 +20,8 @@ import { Product } from '../../../domain/model';
 export class ProductList implements OnInit {
   pageSize = signal(5);
   searchControl = new FormControl('');
+  showDeleteModal = signal(false);
+  productToDelete = signal<Product | null>(null);
   
   constructor(public facade: Facade) {
     this.searchControl.valueChanges
@@ -41,7 +44,21 @@ export class ProductList implements OnInit {
   }
   
   handleDelete(product: Product) {
-    console.log('Delete product:', product);
+    this.productToDelete.set(product);
+    this.showDeleteModal.set(true);
+  }
+  
+  closeDeleteModal() {
+    this.showDeleteModal.set(false);
+    this.productToDelete.set(null);
+  }
+  
+  async confirmDelete() {
+    const product = this.productToDelete();
+    if (product) {
+      await this.facade.deleteProduct(product.id);
+      this.closeDeleteModal();
+    }
   }
   
   changePageSize(event: Event) {
