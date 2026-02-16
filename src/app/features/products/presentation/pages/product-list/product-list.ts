@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { Facade } from '../../../application/facade';
 import { PRODUCTS_PROVIDERS } from '../../../providers';
 import { RouterLink } from "@angular/router";
@@ -8,15 +11,26 @@ import { Product } from '../../../domain/model';
 
 @Component({
   selector: 'app-product-list',
-  imports: [CommonModule, RouterLink, ProductTable],
+  imports: [CommonModule, RouterLink, ProductTable, ReactiveFormsModule],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
   providers: [PRODUCTS_PROVIDERS],
 })
 export class ProductList implements OnInit {
   pageSize = signal(5);
+  searchControl = new FormControl('');
   
-  constructor(public facade: Facade) {}
+  constructor(public facade: Facade) {
+    this.searchControl.valueChanges
+      .pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        takeUntilDestroyed()
+      )
+      .subscribe(value => {
+        this.facade.filterProducts(value || '');
+      });
+  }
 
   ngOnInit() {
     this.facade.loadProducts();

@@ -1,6 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Component, inject, Input, input, OnInit } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { distinctUntilChanged } from 'rxjs';
 import { PRODUCTS_PROVIDERS } from '../../../providers';
 import { Facade } from '../../../application/facade';
 import { Product } from '../../../domain/model';
@@ -16,7 +18,7 @@ import { IdExistsValidator } from '../../../application/id-exists.validator';
   styleUrl: './product-form.css',
   providers: [PRODUCTS_PROVIDERS],
 })
-export class ProductForm implements OnInit {
+export class ProductForm {
   private router = inject(Router);
   idValidator = inject(IdExistsValidator);
 
@@ -36,12 +38,18 @@ export class ProductForm implements OnInit {
     date_revision: [''],
   });
 
-  ngOnInit() {
+  constructor() {
     this.form.get('date_revision')?.disable();
     this.updateRevisionDate();
-    this.form.get('date_release')?.valueChanges.subscribe(value => {
-      this.updateRevisionDate();
-    });
+    
+    this.form.get('date_release')?.valueChanges
+      .pipe(
+        distinctUntilChanged(),
+        takeUntilDestroyed()
+      )
+      .subscribe(() => {
+        this.updateRevisionDate();
+      });
   }
 
   async onSubmit() {

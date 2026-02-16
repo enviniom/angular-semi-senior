@@ -1,5 +1,5 @@
 <div class="bar__title">
-    <input class="input__search" type="text" placeholder="Search...">
+    <input class="input__search" type="text" placeholder="Search..." [formControl]="searchControl">
     <a class="btn btn__primary" routerLink="/products/add">Agregar</a>
 </div>
 
@@ -14,7 +14,7 @@
 } @else {
     <div class="card p-2 mt-1">
         <app-product-table 
-            [products]="facade.products()"
+            [products]="facade.filteredProducts()"
             (onEdit)="handleEdit($event)"
             (onDelete)="handleDelete($event)"
         />
