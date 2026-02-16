@@ -5,7 +5,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { Facade } from '../../../application/facade';
 import { PRODUCTS_PROVIDERS } from '../../../providers';
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { ProductTable } from '../../components/product-table/product-table';
 import { Product } from '../../../domain/model';
 import { DeleteModal } from '../../components/delete-modal/delete-modal';
@@ -23,7 +23,7 @@ export class ProductList implements OnInit {
   showDeleteModal = signal(false);
   productToDelete = signal<Product | null>(null);
   
-  constructor(public facade: Facade) {
+  constructor(public facade: Facade, private router: Router) {
     this.searchControl.valueChanges
       .pipe(
         debounceTime(300),
@@ -40,7 +40,7 @@ export class ProductList implements OnInit {
   }
   
   handleEdit(product: Product) {
-    console.log('Edit product:', product);
+    this.router.navigate(['/products/edit', product.id]);
   }
   
   handleDelete(product: Product) {

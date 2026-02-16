@@ -54,6 +54,7 @@ export class Facade {
   async addProduct(product: Product): Promise<void> {
     this._loading.set(true);
     this._error.set(null);
+    this._errorMessage.set('');
     try {
       const newProduct = await this.repository.create(product);
       await this.loadProducts();
@@ -67,9 +68,27 @@ export class Facade {
     }
   }
 
+  async updateProduct(id: string, product: Product): Promise<void> {
+    this._loading.set(true);
+    this._error.set(null);
+    this._errorMessage.set('');
+    try {
+      const updatedProduct = await this.repository.update(id, product);
+      await this.loadProducts();
+    } catch (error) {
+      const err = error as HttpError;
+      console.error('Error updating product:', error);
+      this._error.set(err || null);
+      this._errorMessage.set('Hay errores en el formulario. Por favor, corrígelos e intenta de nuevo.');
+    } finally {
+      this._loading.set(false);
+    }
+  }
+
   async deleteProduct(id: string): Promise<void> {
     this._loading.set(true);
     this._error.set(null);
+    this._errorMessage.set('');
     try {
       await this.repository.delete(id);
       await this.loadProducts();

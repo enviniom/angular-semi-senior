@@ -8,7 +8,7 @@ import { Facade } from '../../../application/facade';
 import { Product } from '../../../domain/model';
 import { dateFromDDMMYYYY, dateToDDMMYYYY } from '../../../../../shared/utils/date';
 import { getErrorMessage } from '../../../../../shared/utils/formErrors';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { IdExistsValidator } from '../../../application/id-exists.validator';
 
 @Component({
@@ -20,6 +20,7 @@ import { IdExistsValidator } from '../../../application/id-exists.validator';
 })
 export class ProductForm {
   private router = inject(Router);
+  private activatedRoute = inject(ActivatedRoute);
   idValidator = inject(IdExistsValidator);
 
   @Input() product: Product | null = null;
@@ -28,6 +29,7 @@ export class ProductForm {
   private fb = inject(FormBuilder);
   public facade = inject(Facade);
   errorMessage = getErrorMessage;
+  private productId: string | null = null;
 
   form = this.fb.group({
     id: ['', { validators: [Validators.required], asyncValidators: [this.idValidator.validate.bind(this.idValidator)], updateOn: 'blur' }],
@@ -50,10 +52,51 @@ export class ProductForm {
       .subscribe(() => {
         this.updateRevisionDate();
       });
+
+    this.activatedRoute.params
+      .pipe(takeUntilDestroyed())
+      .subscribe(async (params) => {
+        if (params['id']) {
+          this.productId = params['id'];
+          this.isEditMode = true;
+          await this.loadProductForEdit(params['id']);
+        }
+      });
+  }
+
+  private async loadProductForEdit(id: string) {
+    if (this.facade.products().length === 0) {
+      await this.facade.loadProducts();
+    }
+    
+    const product = this.facade.products().find(p => p.id === id);
+    if (product) {
+      this.product = product;
+      this.fillFormWithProduct(product);
+      this.form.get('id')?.disable();
+    }
+  }
+
+  private fillFormWithProduct(product: Product) {
+    this.form.patchValue({
+      id: product.id,
+      name: product.name,
+      description: product.description,
+      logo: product.logo,
+      date_release: this.convertDateToString(product.date_release),
+      date_revision: this.convertDateToString(product.date_revision),
+    });
+  }
+
+  private convertDateToString(date: Date | string): string {
+    if (typeof date === 'string') {
+      return date;
+    }
+    return dateToDDMMYYYY(date);
   }
 
   async onSubmit() {
-    console.log('Form submitted with value:', this.form.value);
+    console.log('Form submitted with value:', this.form.getRawValue());
     if (this.form.invalid) {
       console.warn('Form is invalid:', this.form.errors);
       this.form.markAllAsTouched();
@@ -61,18 +104,27 @@ export class ProductForm {
     }
     const product = this.getProductFromForm();
     console.log('Submitting product:', product);
-    await this.facade.addProduct(product);
+    
+    if (this.isEditMode && this.productId) {
+      await this.facade.updateProduct(this.productId, product);
+    } else {
+      await this.facade.addProduct(product);
+    }
+    
     if (this.facade.error() == '') {
       this.router.navigate(['/products']);
     }
   }
 
   getProductFromForm(): Product {
-    const formValue = this.form.value;
+    const formValue = this.form.getRawValue();
     const dateRelease = formValue.date_release ? dateFromDDMMYYYY(formValue.date_release) : new Date();
     const dateRevision = formValue.date_revision ? dateFromDDMMYYYY(formValue.date_revision) : new Date(dateRelease.getTime() + 365 * 24 * 60 * 60 * 1000);
+    
+    const id = this.isEditMode && this.product ? this.product.id : (formValue.id || '');
+    
     return {
-      id: formValue.id || '',
+      id,
       name: formValue.name || '',
       description: formValue.description || '',
       logo: formValue.logo || '',
