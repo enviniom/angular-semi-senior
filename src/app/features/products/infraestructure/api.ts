@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { ProductRepository } from '../domain/repository';
 import { Product } from '../domain/model';
 import { HttpClient } from '@angular/common/http';
-import {  firstValueFrom } from 'rxjs'
+import {  firstValueFrom, Observable } from 'rxjs'
 import { environment } from '../../../../environments/environment';
 
 @Injectable({
@@ -38,10 +38,8 @@ export class Api extends ProductRepository {
       this.http.delete(this.url + id)
     );
   }
-  override async verifyId(id: string): Promise<boolean> {
-    return await firstValueFrom(
-      this.http.get<boolean>(this.url + '/verification/' + id)
-    );
+  override verifyId(id: string): Observable<boolean> {
+    return this.http.get<boolean>(this.url + '/verification/' + id);
   }
   
 }

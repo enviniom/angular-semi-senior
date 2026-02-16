@@ -83,10 +83,34 @@
   box-shadow: 0 0 0 3px var(--color-error-light);
 }
 
+.form__input:disabled {
+  background-color: #f1f5f9;
+  color: #64748b;
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.form__input:disabled+.form__label,
+.form__control:has(.form__input:disabled) .form__label {
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
 }
 
 .form__control.has-error .form__input {
@@ -94,7 +118,7 @@
 }
 
 .card {
-  width: 100%; 
+  width: 100%;
   background-color: white;
   border-radius: var(--radius-1);
 }

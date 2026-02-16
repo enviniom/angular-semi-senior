@@ -2,6 +2,7 @@ import { computed, Injectable, signal } from '@angular/core';
 import { Product } from '../domain/model';
 import { ProductRepository } from '../domain/repository';
 import { FormError, HttpError } from '../../../core/constants/htttpError.model';
+import { Observable, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -57,6 +58,15 @@ export class Facade {
       this._errorMessage.set('Hay errores en el formulario. Por favor, corrígelos e intenta de nuevo.');
     } finally {
       this._loading.set(false);
+    }
+  }
+
+  verifyId(id: string): Observable<boolean> {
+    try {
+      return this.repository.verifyId(id);
+    } catch (error) {
+      console.error('Error checking ID existence:', error);
+      return of(false);
     }
   }
 

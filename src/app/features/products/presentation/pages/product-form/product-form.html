@@ -7,40 +7,40 @@
       <div class="card__body">
         <section class="form__body">
 
-          <div class="form__control">
+          <div class="form__control" [class.has-error]="hasError('id')">
             <label class="form__label" for="id">ID</label>
             <input id="id" type="text" class="form__input" formControlName="id" required />
-            <p class="form__error__text">{{ facade.idError().join(', ') }}</p>
+            <p class="form__error__text">{{ errorMessage(form, 'id') }}</p>
           </div>
 
-          <div class="form__control" [class.has-error]="facade.nameError().length > 0">
+          <div class="form__control" [class.has-error]="hasError('name')">
             <label class="form__label" for="name">Nombre</label>
             <input id="name" type="text" class="form__input" formControlName="name" required />
-            <p class="form__error__text">{{ facade.nameError().join(', ') }}</p>
+            <p class="form__error__text">{{ errorMessage(form, 'name') }}</p>
           </div>
 
-          <div class="form__control" [class.has-error]="facade.descriptionError().length > 0">
+          <div class="form__control" [class.has-error]="hasError('description')">
             <label class="form__label" for="description">Descripción</label>
             <input id="description" type="text" class="form__input" formControlName="description" required />
-            <p class="form__error__text">{{ facade.descriptionError().join(', ') }}</p>
+            <p class="form__error__text">{{ errorMessage(form, 'description') }}</p>
           </div>
 
-          <div class="form__control" [class.has-error]="facade.logoError().length > 0">
+          <div class="form__control" [class.has-error]="hasError('logo')">
             <label class="form__label" for="logo">Logo</label>
             <input id="logo" type="text" class="form__input" formControlName="logo" required />
-            <p class="form__error__text">{{ facade.logoError().join(', ') }}</p>
+            <p class="form__error__text">{{ errorMessage(form, 'logo') }}</p>
           </div>
 
-          <div class="form__control" [class.has-error]="facade.dateReleaseError().length > 0">
+          <div class="form__control" [class.has-error]="hasError('date_release')">
             <label class="form__label" for="releaseDate">Fecha Liberación</label>
             <input id="releaseDate" type="text" class="form__input" formControlName="date_release" required />
-            <p class="form__error__text">{{ facade.dateReleaseError().join(', ') }}</p>
+            <p class="form__error__text">{{ errorMessage(form, 'date_release') }}</p>
           </div>
 
-          <div class="form__control" [class.has-error]="facade.dateRevisionError().length > 0">
+          <div class="form__control" [class.has-error]="hasError('date_revision')">
             <label class="form__label" for="revisionDate">Fecha Revisión</label>
             <input id="revisionDate" type="text" class="form__input" formControlName="date_revision" required />
-            <p class="form__error__text">{{ facade.dateRevisionError().join(', ') }}</p>
+            <p class="form__error__text">{{ errorMessage(form, 'date_revision') }}</p>
           </div>
         </section>
         <footer class="card__footer">
