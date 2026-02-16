@@ -1,1 +1,16 @@
-<p>product-row works!</p>
+<td>
+  <div class="product__logo">
+    @if (product().logo) {
+      <img [src]="product().logo" [alt]="product().name" />
+    } @else {
+      <div class="logo-placeholder">ID</div>
+    }
+  </div>
+</td>
+<td>{{ product().name }}</td>
+<td>{{ product().description }}</td>
+<td>{{ product().date_release | date: 'dd/MM/yyyy' }}</td>
+<td>{{ product().date_revision | date: 'dd/MM/yyyy' }}</td>
+<td>
+  <app-dropdown (onEdit)="handleEdit()" (onDelete)="handleDelete()" />
+</td>

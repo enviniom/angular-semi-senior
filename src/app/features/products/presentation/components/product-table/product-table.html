@@ -1,1 +1,32 @@
-<p>product-table works!</p>
+<div class="table__container">
+  <table class="product__table">
+    <thead>
+      <tr>
+        <th>Logo</th>
+        <th>Nombre del producto</th>
+        <th>
+          Descripción
+          <span class="info-icon" title="Descripción del producto">ℹ</span>
+        </th>
+        <th>
+          Fecha de liberación
+          <span class="info-icon" title="Fecha de liberación">ℹ</span>
+        </th>
+        <th>
+          Fecha de reestructuración
+          <span class="info-icon" title="Fecha de reestructuración">ℹ</span>
+        </th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (product of products(); track product.id) {
+        <tr app-product-row 
+          [product]="product"
+          (onEdit)="handleEdit($event)"
+          (onDelete)="handleDelete($event)"
+        ></tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -15,6 +15,7 @@ export class Facade {
   private _loading = signal<boolean>(false);
   private _error = signal<HttpError | null>(null);
   private _errorMessage = signal<string>('');
+  private _searchTerm = signal<string>('');
 
   readonly products = computed(() => this._products());
   readonly loading = computed(() => this._loading());
@@ -26,6 +27,11 @@ export class Facade {
   readonly dateReleaseError = computed(() => this.getAllFieldErrors('date_release') || null);
   readonly dateRevisionError = computed(() => this.getAllFieldErrors('date_revision') || null);
   readonly totalProducts = computed(() => this._products().length);
+  readonly searchTerm = computed(() => this._searchTerm());
+  readonly filteredProducts = computed(() => {
+    const term = this._searchTerm().toLowerCase();
+    return this._products().filter(p => p.name.toLowerCase().includes(term));
+  });
 
 
   async loadProducts(): Promise<void> {
@@ -59,6 +65,10 @@ export class Facade {
     } finally {
       this._loading.set(false);
     }
+  }
+
+  filterProducts(term: string): void {
+    this._searchTerm.set(term);
   }
 
   verifyId(id: string): Observable<boolean> {

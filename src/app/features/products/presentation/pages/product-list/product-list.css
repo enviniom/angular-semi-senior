@@ -3,3 +3,47 @@
   justify-content: space-between;
   align-items: center;
 }
+
+.loading__container,
+.empty__state {
+  text-align: center;
+  padding: 3rem;
+  color: #6b7280;
+}
+
+.table__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 0 0.5rem;
+}
+
+.results__count {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.page-size__selector select {
+  padding: 0.5rem 2rem 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  background-color: white;
+  cursor: pointer;
+  font-size: 0.875rem;
+  appearance: none;
+  background-image: url('data:image/svg+xml;charset=UTF-8,<svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="%23374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 12px;
+}
+
+.page-size__selector select:hover {
+  border-color: #9ca3af;
+}
+
+.page-size__selector select:focus {
+  outline: none;
+  border-color: var(--text-color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+}

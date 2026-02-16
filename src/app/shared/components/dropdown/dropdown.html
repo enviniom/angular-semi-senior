@@ -1,1 +1,11 @@
-<p>dropdown works!</p>
+<div class="dropdown-container">
+  <button class="dropdown-toggle" (click)="toggleDropdown()" type="button">
+    ⋮
+  </button>
+  @if (isOpen()) {
+    <div class="dropdown-menu">
+      <button class="dropdown-item" (click)="handleEdit()" type="button">Editar</button>
+      <button class="dropdown-item" (click)="handleDelete()" type="button">Eliminar</button>
+    </div>
+  }
+</div>
