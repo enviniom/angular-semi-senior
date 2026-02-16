@@ -54,7 +54,7 @@ export class Facade {
       const err = error as HttpError;
       console.error('Error adding product:', error);
       this._error.set(err || null);
-      this._errorMessage.set(err?.error?.message || 'error adding product');
+      this._errorMessage.set('Hay errores en el formulario. Por favor, corrígelos e intenta de nuevo.');
     } finally {
       this._loading.set(false);
     }

@@ -1,66 +1,62 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
-  <div>
-    <label for="id">Id</label>
-    <input id="id" formControlName="id" />
-    @if (facade.idError() !== null) {
-       <p style="color: red">
-         {{ facade.idError() }}
-       </p>
-    }
-  </div>
-  <div>
-    <label for="name">Name</label>
-    <input id="name" formControlName="name" />
-    @if (facade.nameError() !== null) {
-       <p style="color: red">
-         {{ facade.nameError() }}
-       </p>
-    }
-  </div>
+<div class="container">
+  <article class="card form__card">
+    <header class="card__header">
+      <h2>{{ isEditMode ? 'Formulario de Edición' : 'Formulario de Registro' }}</h2>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="card__body">
+        <section class="form__body">
 
-  <div>
-  <label for="description">Description</label>
-  <input id="description" formControlName="description" />
-  @if (facade.descriptionError() !== null) {
-       <p style="color: red">
-         {{ facade.descriptionError() }}
-       </p>
+          <div class="form__control">
+            <label class="form__label" for="id">ID</label>
+            <input id="id" type="text" class="form__input" formControlName="id" required />
+            <p class="form__error__text">{{ facade.idError().join(', ') }}</p>
+          </div>
+
+          <div class="form__control" [class.has-error]="facade.nameError().length > 0">
+            <label class="form__label" for="name">Nombre</label>
+            <input id="name" type="text" class="form__input" formControlName="name" required />
+            <p class="form__error__text">{{ facade.nameError().join(', ') }}</p>
+          </div>
+
+          <div class="form__control" [class.has-error]="facade.descriptionError().length > 0">
+            <label class="form__label" for="description">Descripción</label>
+            <input id="description" type="text" class="form__input" formControlName="description" required />
+            <p class="form__error__text">{{ facade.descriptionError().join(', ') }}</p>
+          </div>
+
+          <div class="form__control" [class.has-error]="facade.logoError().length > 0">
+            <label class="form__label" for="logo">Logo</label>
+            <input id="logo" type="text" class="form__input" formControlName="logo" required />
+            <p class="form__error__text">{{ facade.logoError().join(', ') }}</p>
+          </div>
+
+          <div class="form__control" [class.has-error]="facade.dateReleaseError().length > 0">
+            <label class="form__label" for="releaseDate">Fecha Liberación</label>
+            <input id="releaseDate" type="text" class="form__input" formControlName="date_release" required />
+            <p class="form__error__text">{{ facade.dateReleaseError().join(', ') }}</p>
+          </div>
+
+          <div class="form__control" [class.has-error]="facade.dateRevisionError().length > 0">
+            <label class="form__label" for="revisionDate">Fecha Revisión</label>
+            <input id="revisionDate" type="text" class="form__input" formControlName="date_revision" required />
+            <p class="form__error__text">{{ facade.dateRevisionError().join(', ') }}</p>
+          </div>
+        </section>
+        <footer class="card__footer">
+          <button type="reset" class="btn btn__info">
+            Reiniciar
+          </button>
+          <button type="submit" class="btn btn__primary">
+            {{ isEditMode ? 'Actualizar' : 'Crear' }}
+          </button>
+        </footer>
+
+      </div>
+    </form>
+    @if (facade.error() !== null) {
+    <p style="color: red">{{ facade.error() }}</p>
     }
-  </div>
+  </article>
 
-  <div>
-  <label for="logo">Logo</label>
-  <input id="logo" formControlName="logo" />
-  @if (facade.logoError() !== null) {
-       <p style="color: red">
-         {{ facade.logoError() }}
-       </p>
-    }
-  </div>
-
-  <div>
-  <label for="date_release">Date Release</label>
-  <input id="date_release" formControlName="date_release" type="date" />
-  @if (facade.dateReleaseError() !== null) {
-       <p style="color: red">
-         {{ facade.dateReleaseError() }}
-       </p>
-    }
-  </div>
-
-  <div>
-  <label for="date_revision">Date Revision</label>
-  <input id="date_revision" formControlName="date_revision" type="date" />
-  @if (facade.dateRevisionError() !== null) {
-       <p style="color: red">
-         {{ facade.dateRevisionError() }}
-       </p>
-    }
-  </div>
-
-  <button type="submit">Submit</button>
-</form>
-
-@if (facade.error() !== null) {
-  <p style="color: red">{{ facade.error() }}</p>
-}
+</div>

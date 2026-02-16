@@ -1,10 +1,12 @@
 .btn {
-  padding: 0.6rem 1rem;
+  padding: 1rem 1.5rem;
   border-radius: var(--radius-1);
+  min-width: 7rem;
   border: none;
   cursor: pointer;
   text-decoration: none;
   font-weight: 600;
+  font-size: 1rem;
 }
 
 .btn__primary {
@@ -17,10 +19,99 @@
   color: var(--text-color-primary);
 }
 
-.search__input {
+.input__search {
   max-width: 15rem;
   width: 100%;
   padding: 0.6rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-2);
+}
+
+.form__control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form__label {
+  font-weight: 600;
+}
+
+.form__input {
+  max-width: 25rem;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form__input:focus {
+  outline: none;
+  border-color: #b8c4d4;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form__error__text {
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin: 0;
+  min-height: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.2s ease;
+}
+
+.form__error__text::before {
+  font-size: 0.75rem;
+}
+
+.form__control.has-error .form__error__text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.form__control.has-error .form__input {
+  border-color: var(--color-error);
+}
+
+.form__control.has-error .form__input:focus {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px var(--color-error-light);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.form__control.has-error .form__input {
+  animation: shake 0.3s ease-in-out;
+}
+
+.card {
+  width: 100%; 
+  background-color: white;
+  border-radius: var(--radius-1);
+}
+
+.card__header {
+  text-align: center;
+  padding: 1rem;
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.card__body {
+  padding: 2rem;
+}
+
+.card__footer {
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 5rem;
 }

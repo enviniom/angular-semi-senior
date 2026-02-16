@@ -1,7 +1,9 @@
 :root {
   --color-accent: #ffcc00;
-  --color-danger: #d32f2f;
-  --color-border: #e0e0e0;
+  --color-error: #d32f2fd7;
+  --color-error-bg: #fddede;
+  --color-error-light: #fddede;
+  --color-border: #979494;
   --color-info: #f5f6fada;
   --layout-color: #f5f6fada;
   
@@ -13,4 +15,6 @@
   --spacing-sm: 8px;
   --spacing-md: 16px;
   --spacing-lg: 24px;
+
+  --width-sm: 300px;
 }
